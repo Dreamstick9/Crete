@@ -19,7 +19,7 @@ const LINKS = [
   // "Check My Work" shortened to "My Work": the desktop row is already at
   // capacity (see the breakpoint comment below) and Kairi makes nine links.
   { href: '/check-work',   label: 'My Work'      },
-  { href: KAIRI_PATH,      label: KAIRI_SHORT_NAME },
+  ...(process.env.NODE_ENV === 'development' ? [] : [{ href: KAIRI_PATH, label: KAIRI_SHORT_NAME }]),
 ];
 
 interface Session {
